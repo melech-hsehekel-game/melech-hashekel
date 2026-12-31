@@ -1,6 +1,6 @@
 /* משחקים ביחד בזמן אמת: חדר עם קוד סודי, רואים איפה כל חבר נמצא וכותבים הודעות */
 import CFG from './net_cfg.js';
-const AB='ABCDEFGHJKMNPQRSTUVWXYZ23456789',MAX=8,HZ=130,SEE={city:1,mall:1,air:1,abroad:1,gov:1,furn:1};
+const AB='ABCDEFGHJKMNPQRSTUVWXYZ23456789',MAX=8,HZ=130,SEE={lux:1,lux2:1,roof:1,hosp:1,school:1,fun:1,city:1,mall:1,air:1,abroad:1,gov:1,furn:1};
 const okR=r=>/^[A-HJKMNP-Z2-9]{10}$/.test(r),n=(v,m)=>{v=+v;return Number.isFinite(v)?Math.max(-m,Math.min(m,v)):0};
 const txt=t=>String(t||'').replace(/[\p{C}<>&`=]/gu,' ').replace(/\s+/g,' ').trim().slice(0,80);
 export const live=!!CFG;
@@ -8,7 +8,7 @@ export const live=!!CFG;
 export const roomOf=t=>{const m=/(?:SHEKELR|[?&#]r=)([A-Z2-9]{10})(?![A-Z0-9])/.exec(String(t||''));return m&&okR(m[1])?m[1]:''};
 export default function makeNet(c){const{S,T,scene,mk,TY,friends,make,bubble,unbubble,looks,patch,sfx}=c;
 let F=null,db=null,uid='',room='',st='',P=new Map,off=[],tm=0,sent='',sentT=0,lastSay=0,since=0,ui0=()=>{},hudF=()=>{};const ui=()=>{ui0();hudF()};
-const blk=()=>S().blk||=[],where=()=>{const v=c.me();if(!v||!SEE[v.mode])return'';return[v.mode,v.k||'',S().city].join('~').replace(/\|/g,'')};
+const blk=()=>S().blk||=[],where=()=>{const v=c.me();if(!v||!SEE[v.mode])return'';return[v.mode,v.k||'',/^(city|mall|gov|furn|air)$/.test(v.mode)?S().city:''].join('~').replace(/\|/g,'')};
 async function init(){if(db)return;F=await import('./p2p.js');const a=F.initializeApp(CFG),au=F.getAuth(a);db=F.getDatabase(a);uid=(await F.signInAnonymously(au)).user.uid;F.onValue(F.ref(db,'.info/connected'),s=>{if(s.val()&&room)hello();st=s.val()?'on':'wait';if(st==='wait'&&room)for(const id of[...calls.keys()])drop(id);ui()})}
 const R=p=>F.ref(db,`r/${room}/${p}`);
 /* נכנסים (וגם חוזרים אחרי ניתוק): כשהחיבור נופל השרת מוחק אותי מהחדר */
