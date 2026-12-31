@@ -11,7 +11,7 @@ export default function makePals(c){const{S,friends,save}=c;let F=null,peer=null
 const L=()=>S().pal||=[],find=q=>L().find(p=>p.c===q),me=()=>{const s=S();if(!okC(s.fc)){s.fc=rnd(8);save()}return s.fc},nop=()=>S().nop||=[],rt=q=>{let r=R.get(q);if(!r)R.set(q,r={cs:new Set,t:0,w:'',said:0});return r},ui=()=>on_();
 const card=()=>JSON.stringify(friends.mine()).slice(0,1500),live1=q=>[...(R.get(q)?.cs||[])].find(x=>x.open),isOn=q=>!!(find(q)?.ok&&R.get(q)?.hi&&Date.now()-R.get(q).t<52000);
 /* כשאין חיבור ישיר בין הטלפונים (קורה ברשת סלולרית), ההודעה הקטנה עוברת דרך שירות ההיכרות. השולח מזוהה שם לפי הקוד שלו */
-const raw=(q,m)=>{if(!peer?.open)return false;try{peer.socket.send({type:'OFFER',payload:{type:'sk',connectionId:'sk',m},dst:ID+q});if(m.t==='hi')rt(q).rh=Date.now();return true}catch{return false}};
+const raw=(q,m)=>{return false;try{peer.socket.send({type:'OFFER',payload:{type:'sk',connectionId:'sk',m},dst:ID+q});if(m.t==='hi')rt(q).rh=Date.now();return true}catch{return false}};
 const tell=(q,m)=>{const x=live1(q);if(x)try{x.send(m);return true}catch{}return raw(q,m)};
 function relay(e){const q=String(e?.src||'').startsWith(ID)?e.src.slice(ID.length):'',m=e?.payload?.m;if(e.type!=='OFFER'||e.payload?.type!=='sk'||!okC(q)||!m||typeof m!=='object'||nop().includes(q)||q===S().fc||!R.has(q)&&!find(q)&&R.size>90)return;const r=rt(q),z=Date.now();if(z-(r.rt||0)>4000){r.rt=z;r.rn=0}if(++r.rn>30)return;r.t=z;const p=find(q);if(m.t==='hi'&&p&&!p.no&&z-(r.rh||0)>6000)raw(q,hi(p));got(q,m,r)}
 const hi=p=>({t:'hi',k:p.k,o:p.ok?1:0,i:card(),w:c.where()});
