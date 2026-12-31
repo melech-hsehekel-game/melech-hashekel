@@ -1,0 +1,46 @@
+/* קרב אימון של הצבא: שלושה גלים של רובוטים, מחסומים להסתתר מאחוריהם ושני חיילים שעוזרים */
+export default function makeWar(c){const{T,Person,mk,sign,tone,sfx,pop,R,clamp,fmt,V3,mt,builder,floor,solid,world,bldg,emit,dust,splat,S,g,go,trips,hud2}=c,PI=Math.PI;
+let w=null,F=[],B=[],n=0,st='',tm=0,hp=6,heal=0,done=0,flash=0,going=0;const WV=[4,6,7],MAX=6;
+const bG=new T.SphereGeometry(.085,12,8),bM=new T.MeshBasicMaterial({color:'#ff7a2a',toneMapped:false}),tG=new T.BoxGeometry(.03,.03,1.1),tMt=new T.MeshBasicMaterial({color:'#ffe08a',toneMapped:false});
+/* מגיעים ישר לקרב: מתגייסים אם צריך, מקבלים ציוד, ויוצאים */
+function enter(){if(going)return;going=1;const f=document.getElementById('fade');f.textContent='מתלבשים ויוצאים לקרב…';f.style.transition='none';f.style.opacity=1;return Promise.all([trips.need(),c.ex()]).then(()=>{f.style.opacity=0;const s=S();if(!s.army){s.army={m:0};g.save()}go('war')}).catch(()=>{f.style.opacity=0;sfx.bad();const p=c.me().p;pop('השדה לא נטען. מנסים שוב',V3(p.x,2.4,p.z))}).finally(()=>going=0)}
+function build(){w=world('war',{lim:[-19,19,-31,27]});const b=builder(w.g);floor(w.g,600,600,mt.sand,0,-.05,0,.2);floor(w.g,40,62,mt.asph,0,0,-2,.22);b.at(0,0);
+ for(const s of[-1,1])for(let i=0;i<4;i++){b.at(s*21.5,20-i*15.4,-s*PI/2);bldg(b,15,2+(i+(s>0?1:0))%2,['stone','pl2','pl3','pl4'][i],{seed:11+i*3+s,shop:0,lite:1,dx:0})}b.at(0,0);
+ b.box(40,3,.4,mt.conc,0,1.5,-32.3);b.box(40,3,.4,mt.conc,0,1.5,28.3);for(let i=0;i<20;i++)b.box(.05,.6,.05,mt.dark,-19+i*2,3.25,-32.3);
+ const put=(k,x,z,r=0,hx=.6,hz=.6,h=1.2,y=0,s=1)=>{b.model(k,x,z,r,s,y);if(!y)solid(w,x-hx,x+hx,z-hz,z+hz,h)};
+ for(const[x,z]of[[-4.5,17],[4.5,17],[0,10],[-9.5,9],[9.5,9],[-5,2],[6,1.5],[0,-7],[-10,-7],[10,-8],[-4,-16],[5,-17]])put('w_sand',x,z,0,1.35,.24,.92);
+ for(const[x,z,d]of[[-14,15,1],[13.5,16,0],[-13,2,0],[13,3,1],[2.5,-2.5,0],[-7.5,-12,1],[13,-14,0],[-14,-18,1],[8,-24,0],[-6,-25,0]]){put('w_crate',x,z,0);if(d){put('w_crate',x+1.25,z+.1,0);b.model('w_crate',x+.6,z,.2,1,1.2);solid(w,x-.1,x+1.2,z-.6,z+.6,2.4)}}
+ put('w_apc',-12.5,-2,.0,1.5,2.7,2);put('w_apc',11,-21,PI/2,2.7,1.5,2);b.done();w.stat=w.g.children.filter(o=>o.isMesh);
+ for(const x of[-6,6])trips.flag(w,x,27,6);const s=sign('שדה אימונים',5,.8,'#4d5534','#fff');s.position.set(0,2.2,-32.05);w.g.add(s);
+ w.mates=[[-4.6,18.3,'סמל גיא','guy'],[4.8,18.3,'רב"ט עדי','woman']].map(([x,z,nm,v],i)=>{const p=new Person({v,shirt:'#5a6140',pants:'#525938',sc:1});p.k=i?'w1':'g1';p.nm=nm;p.p.set(x,0,z);p.g.rotation.y=PI;p.home=[x,z];p.stay=1;p.cd=1+i;w.g.add(p.g);w.npc.push(p);return p});
+ w.spots.push({x:0,z:26.4,r:1.5,l:'היציאה',b:'לחזור לבסיס',act:()=>back(),out:1});
+ w.foes=()=>F.filter(f=>f.hp>0).map(f=>V3(f.g.position.x,f.g.position.y+1.15*f.s,f.g.position.z));
+ w.hit=(b,p)=>{for(const f of F){if(f.hp<=0)continue;const q=f.g.position;if(Math.hypot(p.x-q.x,p.z-q.z)<.46*f.s&&p.y>q.y&&p.y<q.y+2*f.s){hurt(f,p,1);return 1}}return 0};
+ w.step=step;w.begin=begin;return w}
+function begin(){clear();n=0;hp=MAX;done=0;st='wait';tm=2.2;S().gun='gun4';c.me().p.set(0,0,19.5);hud();setTimeout(()=>c.me()&&trips.fanfare(),300)}
+function clear(){for(const f of F)f.g.removeFromParent();for(const b of B)b.m.removeFromParent();F=[];B=[]}
+function hud(){hud2(`<b>גל ${Math.min(n+1,WV.length)} מתוך ${WV.length}</b><i class="hp">${'♥'.repeat(hp)}<s>${'♥'.repeat(MAX-hp)}</s></i>`,'j')}
+function spawn(){const L=S().army?.w||0;for(let i=0;i<WV[n];i++){const boss=n===2&&i===0,s=boss?1.7:1,m=mk('w_robot',0,0,0,s);m.traverse(o=>{if(o.isMesh)o.castShadow=true});const x=(i-(WV[n]-1)/2)*4.6+R()*1.5-.7;m.position.set(clamp(x,-16,16),9+i*1.6,-21+R()*5);w.g.add(m);F.push({g:m,s,boss,hp:boss?16:Math.min(5,3+(L>4?1:0)),vy:0,cd:2+R()*2.5,tg:null,tt:0,wu:0,hit:0})}st='on';hud();pop(n===2?'הגל האחרון! זהירות מהרובוט הגדול':`גל ${n+1}! הרובוטים מגיעים`,V3(c.me().p.x,2.7,c.me().p.z));tone(220,.5,'sawtooth',.08,0,440);tone(220,.5,'sawtooth',.08,.6,440)}
+function boom(p,k){tone(70,.6,'sawtooth',.2,0,26);tone(160,.25,'square',.1,0,45);for(let i=0;i<34*k;i++){const a=R()*6.28,s=1+R()*5*k;emit(p.x,p.y+.9*k,p.z,Math.cos(a)*s,1+R()*5,Math.sin(a)*s,.5+R()*.7,.12+R()*.34*k,i%3?[1,.55+R()*.3,.12]:[.22,.22,.22],.9,-7,.35)}}
+function hurt(f,p,d){f.hp-=d;f.hit=.12;tone(900+R()*300,.06,'square',.06,0,400);for(let i=0;i<7;i++)emit(p.x,p.y,p.z,R()*4-2,R()*3,R()*4-2,.35,.05,[1,.8,.3],1);if(f.hp>0)return;boom(f.g.position,f.s);f.g.removeFromParent();const v=f.boss?100:15;S().cash+=v;pop('+'+fmt(v),V3(f.g.position.x,2.2*f.s,f.g.position.z));g.hud()}
+const block=(a,b)=>{const d=b.clone().sub(a),l=d.length(),k=Math.ceil(l/.4);for(let i=1;i<k;i++){const x=a.x+d.x*i/k,y=a.y+d.y*i/k,z=a.z+d.z*i/k;for(const q of w.col)if(x>q.x0&&x<q.x1&&z>q.z0&&z<q.z1&&y<q.h)return true}return false};
+function step(dt,P){if(!st)return;tm-=dt;flash=Math.max(0,flash-dt);
+ if(st==='wait'&&tm<0)spawn();else if(st==='lost'){if(tm<0){hp=MAX;clear();st='wait';tm=1.4;hud()}return}else if(st==='win'){if(tm<0){st='';finish()}return}
+ if(hp<MAX&&(heal+=dt)>5.5){heal=2.5;hp++;hud();tone(700,.12,'sine',.07,0,1000)}
+ const al=F.filter(f=>f.hp>0),me=V3(P.x,P.y+1.05,P.z);
+ for(const f of al){const q=f.g.position;if(q.y>0){f.vy-=16*dt;q.y=Math.max(0,q.y+f.vy*dt);emit(q.x,q.y,q.z,0,-3,0,.3,.2,[1,.6,.2],.8);if(q.y===0){dust(q.x,0,q.z,12,[.8,.7,.55],.2);tone(80,.25,'triangle',.16,0,40)}continue}
+  const dx=P.x-q.x,dz=P.z-q.z,d=Math.hypot(dx,dz);if((f.tt-=dt)<0){f.tt=2+R()*2.5;const a=Math.atan2(q.x-P.x,q.z-P.z)+(R()-.5)*1.5,r=f.boss?8:7+R()*6;f.tg=[clamp(P.x+Math.sin(a)*r,-17,17),clamp(P.z+Math.cos(a)*r,-29,P.z>6?P.z-5:24)]}
+  const tx=f.tg[0]-q.x,tz=f.tg[1]-q.z,tl=Math.hypot(tx,tz),sp=(f.boss?1.5:2.3)*(f.wu>0?.15:1);if(tl>.4){q.x+=tx/tl*sp*dt;q.z+=tz/tl*sp*dt;f.g.rotation.z=Math.sin(performance.now()/90)*.018}
+  for(const o of w.col){const r=.5*f.s;if(q.x<o.x0-r||q.x>o.x1+r||q.z<o.z0-r||q.z>o.z1+r)continue;const e=[q.x-o.x0+r,o.x1+r-q.x,q.z-o.z0+r,o.z1+r-q.z],i=e.indexOf(Math.min(...e));i<2?q.x+=i?e[1]:-e[0]:q.z+=i>2?e[3]:-e[2];if(R()<dt)f.tt=0}
+  for(const o of al)if(o!==f){const X=q.x-o.g.position.x,Z=q.z-o.g.position.z,D=Math.hypot(X,Z),r=.7*(f.s+o.s);if(D<r&&D>.01){q.x+=X/D*(r-D)*.5;q.z+=Z/D*(r-D)*.5}}if(d<1.3*f.s&&d>.01){q.x-=dx/d*dt*4;q.z-=dz/d*dt*4}
+  let da=Math.atan2(dx,dz)-f.g.rotation.y;da=((da+PI*3)%(PI*2)+PI*2)%(PI*2)-PI;f.g.rotation.y+=da*Math.min(1,dt*4);f.hit=Math.max(0,f.hit-dt);f.g.scale.setScalar(f.s*(1+f.hit*.6));
+  f.cd-=dt;const mz=()=>f.g.localToWorld(V3(.42,1.02,.85));if(f.wu>0){f.wu-=dt;const o=mz();emit(o.x,o.y,o.z,0,0,0,.08,.16+.2*(.55-f.wu),[1,.45,.15],.9,0);if(f.wu<=0){const v=me.clone().sub(o);v.x+=(R()-.5)*1.1;v.z+=(R()-.5)*1.1;v.normalize().multiplyScalar(f.boss?12:10.5);const m=new T.Mesh(bG,bM);m.scale.setScalar(f.boss?2:1);m.position.copy(o);w.g.add(m);B.push({m,v,t:0,k:f.boss?2:1});tone(420,.18,'sawtooth',.06,0,130);f.cd=(f.boss?1.1:2.4)+R()*2}}
+  else if(f.cd<0&&d<26){if(al.filter(o=>o.wu>0).length<2&&!block(mz(),me)){f.wu=.55;tone(1200,.08,'square',.025)}else f.cd=.5}}
+ for(let i=B.length-1;i>=0;i--){const b=B[i],p=b.m.position;b.t+=dt;let x=b.t>5;for(let j=0;j<2&&!x;j++){p.addScaledVector(b.v,dt/2);if(p.y<.03)x=1;else if(Math.hypot(p.x-P.x,p.z-P.z)<.34&&p.y>P.y&&p.y<P.y+1.75){x=1;if(st==='on'){hp=Math.max(0,hp-b.k);heal=0;flash=.4;c.shake(.35);tone(120,.25,'square',.14,0,50);const f=document.getElementById('fade');f.textContent='';f.style.transition='none';f.style.background='#c21818';f.style.opacity=.42;f.offsetWidth;f.style.transition='opacity .4s';f.style.opacity=0;setTimeout(()=>f.style.background='',420);hud();if(!hp){st='lost';tm=2.2;c.fade('כמעט! הצוות עזר לך לקום, מנסים שוב');sfx.bad()}}}else for(const q of w.col)if(p.x>q.x0&&p.x<q.x1&&p.z>q.z0&&p.z<q.z1&&p.y<q.h){x=1;break}}if(x){for(let j=0;j<5;j++)emit(p.x,p.y,p.z,R()*3-1.5,R()*2,R()*3-1.5,.3,.06,[1,.6,.2],.9);b.m.removeFromParent();B.splice(i,1)}}
+ for(const p of w.mates){p.cd-=dt;const f=al.filter(o=>o.g.position.y===0).sort((a,b)=>a.g.position.distanceTo(p.p)-b.g.position.distanceTo(p.p))[0];if(!f)continue;const q=f.g.position;p.g.rotation.y=Math.atan2(q.x-p.p.x,q.z-p.p.z);if(p.cd<0){p.cd=1.3+R()*1.6;const a=V3(p.p.x,1.35,p.p.z),e=V3(q.x+(R()-.5)*.6,1.2,q.z),l=a.distanceTo(e),m=new T.Mesh(tG,tMt);m.position.copy(a).lerp(e,.5);m.scale.z=l/1.1;m.lookAt(e);w.g.add(m);setTimeout(()=>m.removeFromParent(),60);tone(150,.1,'square',.04,0,50);if(R()<.35&&l<30)hurt(f,e,1)}}
+ if(st==='on'&&F.length&&!al.length){clear();n++;if(n>=WV.length){st='win';tm=3;hud2('<b>ניצחון!</b>','j');trips.fanfare();c.fade('ניצחתם בקרב!')}else{st='wait';tm=3;hp=Math.min(MAX,hp+2);hud();sfx.win();pop('כל הכבוד! עוד גל בדרך',V3(P.x,2.6,P.z))}}}
+function finish(){const s=S(),v=200+50*(s.army.w||0),r0=trips.rank();s.army.w=(s.army.w||0)+1;s.army.m++;s.cash+=v;back();const p=c.me().p;pop(`ניצחון בקרב! +${fmt(v)}`,V3(p.x,2.5,p.z));if(trips.rank()!==r0)setTimeout(()=>pop('עלית בדרגה: '+trips.rank(),V3(c.me().p.x,2.9,c.me().p.z)),1500);g.hud();g.save()}
+function back(){go('base','jet');c.me().p.set(-12,0,-8)}
+function end(){st='';clear();hud2('')}
+const hintT=()=>st==='wait'?'מתכוננים! מסתתרים מאחורי השקים':st==='win'?'':`נשארו ${F.filter(f=>f.hp>0).length} רובוטים. מחזיקים "לירות", ומתחמקים מהכדורים הכתומים`;
+return{enter,build,begin,end,hint:hintT,get F(){return F},get st(){return st},get hp(){return hp},get n(){return n}}}
