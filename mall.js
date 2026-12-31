@@ -1,13 +1,13 @@
 /* הקניון: שתי קומות, מדרגות נעות, בגדים, נעליים, משחקים, צעצועים, אוכל וקולנוע. הדגמים מבלנדר (mall.py) */
 const SH=[['חולצה כחולה','#2b6cb8',60],['חולצה ירוקה','#2f8a5c',60],['חולצה לבנה','#f1efe9',60],['חולצה שחורה','#23252b',60],['חולצה צהובה','#e8b021',60],['חולצה סגולה','#7a48bd',60],['חולצה אדומה','#a93247',60]],PN=[['מכנסי ג׳ינס','#5a7fb2',80],['מכנסיים שחורים','#33363d',80],['מכנסי בז׳','#b89b74',80]],SO=[['נעליים אדומות','#d8393f',150],['נעליים כחולות','#3a7bd0',150],['נעליים ירוקות','#3fa66a',150]];
 const F=4,W2=15,D2=13,VX=6,Z0=-7,Z1=9,ER=2;
-export default function makeMall(c){const{T,LIB,mk,Person,sign,tone,sfx,pop,R,fmt,V3,mt,builder,floor,solid,world,npc,chatter,CONV,DINE,S,fade,g,go}=c,PI=Math.PI;
+export default function makeMall(c){const{T,LIB,mk,Person,sign,tone,sfx,pop,R,fmt,V3,mt,builder,floor,solid,world,npc,chatter,CONV,DINE,S,fade,g,go}=c,PI=Math.PI,MB=mt.tile.clone();MB.color.set('#8d857b');MB.roughness=.22;
 let ld=null;const load=()=>ld||=Promise.all([c.ex(),import('./mall_m.js').then(m=>g.glb(m.default)).then(q=>{for(const o of[...q.scene.children])LIB[o.name]=o})]).catch(e=>{ld=null;throw e});
 let going=0;const enter=()=>going?0:(going=1,load()).then(()=>go('mall')).catch(e=>pop((console.warn(e),'')+'הקניון לא נטען. בודקים את האינטרנט ומנסים שוב',V3(c.me().p.x,2.4,c.me().p.z))).finally(()=>going=0);
 const ramp=z=>Math.min(1,Math.max(0,(ER-z)/9))*F,onEsc=P=>Math.abs(Math.abs(P.x)-1)<.62&&P.z<ER+.3&&P.z>Z0;
 const money=n=>'₪'+n;const pay=n=>{const s=S();if(s.cash<n)return false;s.cash-=n;sfx.buy();g.hud();g.save();return true};
 const own=k=>k==='shirt#a93247'||k==='pants#5a7fb2'||(S().clo||[]).includes(k);
-function build(){const w=world('mall',{in:[W2*2,D2*2]}),b=builder(w.g);w.top=7.9;b.at(0,0);floor(w.g,30,26,mt.tile,0,0,0,.5);
+function build(){const w=world('mall',{in:[W2*2,D2*2]}),b=builder(w.g);w.top=7.9;b.at(0,0);floor(w.g,30,26,MB,0,0,0,.5);
  // קירות, קומה שנייה ותקרת זכוכית
  const H=8.2,wl=mt.pl;b.box(30.4,H,.2,wl,0,H/2,-D2-.1);for(const e of[-1,1]){b.box(.2,H,26,wl,e*(W2+.1),H/2,0);b.box(W2-1.6,H,.2,wl,e*(W2/2+.8),H/2,D2+.1)}b.box(3.2,H-2.7,.2,wl,0,2.7+(H-2.7)/2,D2+.1);for(const e of[-1,1]){b.box(1.5,2.6,.05,mt.day,e*.78,1.3,D2+.02);b.box(.07,2.6,.12,mt.dark,e*1.55,1.3,D2)}b.box(.07,2.6,.12,mt.dark,0,1.3,D2);b.box(3.2,.1,.14,mt.dark,0,2.65,D2);
  const sl=(x0,x1,z0,z1)=>b.box(x1-x0,.3,z1-z0,mt.white,(x0+x1)/2,F-.16,(z0+z1)/2);sl(-W2,-VX,-D2,D2);sl(VX,W2,-D2,D2);sl(-VX,VX,-D2,Z0);sl(-VX,VX,Z1,D2);for(const[a,d,x,z]of[[9,26,-10.5,0],[9,26,10.5,0],[12,6,0,-10],[12,4,0,11]])floor(w.g,a,d,mt.planks,x,F+.005,z,.4);
