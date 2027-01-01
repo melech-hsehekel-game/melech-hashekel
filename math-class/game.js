@@ -1,7 +1,8 @@
 const $ = s => document.querySelector(s), main = $('#main');
-const CLASS = 'ה׳3';
+const CLASS = 'ה3';
 const TEAMS = [['fox', 'השועלים'], ['frog', 'הצפרדעים'], ['penguin', 'הפינגווינים'], ['bunny', 'הארנבים']];
 const LV = [null, { t: 'שאלה קלה', fall: 0 }, { t: 'שאלה בינונית', fall: 1 }, { t: 'שאלה קשה', fall: 2 }];
+const isOurs = () => cfg.cls.replace(/[^א-ת\d]/g, '') === CLASS;   // גם ה׳3 או ה-3
 const KEY = 'volcano-math-5';
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`);
 // הופך סימון של תרגילים ושברים ל־HTML
@@ -51,9 +52,9 @@ function cheer() {
   s.classList.remove('on'); void s.offsetWidth; s.classList.add('on');
   clearTimeout(cheer.t); cheer.t = setTimeout(() => { s.classList.remove('on'); s.querySelectorAll('.bit').forEach(b => b.remove()); }, 2200);
   if (!cfg.sound) return;
-  const v = cfg.cls.trim() !== CLASS && window.speechSynthesis?.getVoices().find(v => /^(he|iw)/i.test(v.lang));
+  const v = !isOurs() && window.speechSynthesis?.getVoices().find(v => /^(he|iw)/i.test(v.lang));
   if (v) { const u = new SpeechSynthesisUtterance(txt); u.voice = v; u.lang = v.lang; u.pitch = 1.3; speechSynthesis.cancel(); speechSynthesis.speak(u); }
-  else if (cfg.cls.trim() === CLASS) { const a = $('#cheer'); a.currentTime = 0; a.play().catch(() => {}); }
+  else if (isOurs()) { const a = $('#cheer'); a.currentTime = 0; a.play().catch(() => {}); }
   else sfx.gift();
 }
 
