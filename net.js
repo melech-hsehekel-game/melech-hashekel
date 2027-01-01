@@ -1,6 +1,6 @@
 /* משחקים ביחד בזמן אמת: חדר עם קוד סודי, רואים איפה כל חבר נמצא וכותבים הודעות */
 import CFG from './net_cfg.js';
-const AB='ABCDEFGHJKMNPQRSTUVWXYZ23456789',MAX=8,HZ=130,SEE={lux:1,lux2:1,roof:1,hosp:1,school:1,fun:1,city:1,mall:1,air:1,abroad:1,gov:1,furn:1};
+const AB='ABCDEFGHJKMNPQRSTUVWXYZ23456789',MAX=8,HZ=130,SEE={pj:1,nail:1,villa:0,lux:1,lux2:1,roof:1,hosp:1,school:1,fun:1,city:1,mall:1,air:1,abroad:1,gov:1,furn:1};
 const okR=r=>/^[A-HJKMNP-Z2-9]{10}$/.test(r),n=(v,m)=>{v=+v;return Number.isFinite(v)?Math.max(-m,Math.min(m,v)):0};
 const txt=t=>String(t||'').replace(/[\p{C}<>&`=]/gu,' ').replace(/\s+/g,' ').trim().slice(0,80);
 export const live=!!CFG;

@@ -10,7 +10,7 @@ export default function makeFx(c){const{T,scene,ren,mk,tone,R,clamp,lerp,V3,emit
 const U={g3:{value:null},g2:{value:null},gB:{value:new T.Vector4(0,0,1,1)},gK:{value:new T.Vector4(0,0,0,0)},tD:{value:null},uC:{value:new T.Vector2(1e4,1e4)},uT:{value:0}};
 const h2=(x,y)=>{const s=Math.sin(x*127.1+y*311.7)*43758.5453;return s-Math.floor(s)},rng=s=>{let q=s*7919+17;return()=>(q=(q*16807)%2147483647)/2147483647};
 /* ---------- תאורה גלובלית ---------- */
-const AREA={city:[-64,104,-114,114],abroad:[-42,42,-86,42],base:[-46,64,-60,60],war:[-40,40,-46,42],fun:[-42,42,-46,34],yard:[-28,28,-28,28],villa:[-20,20,-18,18]},LY=[.7,4,9.5],CG=2,CF=.5,DU=[],DD=[];
+const AREA={city:[-64,104,-114,114],abroad:[-42,42,-86,42],base:[-46,64,-60,60],war:[-40,40,-46,42],fun:[-42,42,-46,34],yard:[-28,28,-28,28],villa:[-32,32,-16,36]},LY=[.7,4,9.5],CG=2,CF=.5,DU=[],DD=[];
 for(let i=0;i<15;i++){const u=(i+.5)/15,r=Math.sqrt(u),a=i*2.39996;DU.push([Math.cos(a)*r,Math.sqrt(1-u),Math.sin(a)*r])}for(let i=0;i<9;i++){const y=-(i+.5)/9*.95,r=Math.sqrt(1-y*y),a=i*2.39996+1;DD.push([Math.cos(a)*r,y,Math.sin(a)*r])}
 const DR=[...DU,...DD],ND=DR.length,GH=`uniform highp sampler3D g3;uniform sampler2D g2;uniform vec4 gB,gK;varying vec3 vGW;`;
 const seen=new WeakSet();

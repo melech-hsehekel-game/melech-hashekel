@@ -41,7 +41,7 @@ const code=async()=>'SHEKEL'+T+await pack(JSON.stringify(mine()));
 const invite=async()=>{const s=S();if(!(s.main?.place||s.place))return'';const v=await code();return `בואו למסעדה שלי "${(s.main||s).place[0]}" במשחק מלך השקל!\n${URL_}\nבמסך הבית: עבודה, ואז "לשחק עם חברים", ומדביקים את כל ההודעה הזאת.\n${v}`};
 async function read(t){const m=/SHEKELV1([01][\w.-]+)/.exec(String(t).replace(/\s+/g,''));if(!m)return null;try{return check(JSON.parse(await unpack(m[1])))}catch{return null}}
 function add(f){const L=S().fr||=[],i=L.findIndex(q=>q.id===f.id);if(i>=0){if(!f.fc&&L[i].fc)f.fc=L[i].fc;L.splice(i,1)}L.unshift(f);L.length=Math.min(L.length,MAX);c.save()}
-const PLACE={city:'בעיר',mall:'בקניון ליבי',air:'בשדה התעופה',abroad:'בחו"ל',gov:'בכנסת',furn:'בחנות הרהיטים',fun:'בלונה פארק',school:'בבית הספר',hosp:'בבית החולים',lux:'בקניון היוקרה',lux2:'בקניון היוקרה',roof:'בבריכה על הגג'},GO=/^(city|mall|fun|school|hosp|lux|lux2|roof|abroad)~/;
+const PLACE={city:'בעיר',mall:'בקניון ליבי',air:'בשדה התעופה',abroad:'בחו"ל',gov:'בכנסת',furn:'בחנות הרהיטים',fun:'בלונה פארק',school:'בבית הספר',hosp:'בבית החולים',pj:'בחנות הפיג׳מות',nail:'בסלון היופי',lux:'בקניון היוקרה',lux2:'בקניון היוקרה',roof:'בבריכה על הגג'},GO=/^(city|mall|fun|school|hosp|lux|lux2|roof|abroad)~/;
 const css=document.createElement('style');css.textContent=CSS+CCSS;document.head.append(css);
 const ava=(nm,id,on)=>{let h=0;for(const q of String(id||nm))h=(h*31+q.charCodeAt(0))>>>0;return`<span class="fxa${on?' on':''}" aria-hidden="true" style="background:${COL[h%COL.length]}">${esc([...String(nm||'?')][0])}</span>`};
 /* ---------- הודעות קופצות בצד למעלה ---------- */
