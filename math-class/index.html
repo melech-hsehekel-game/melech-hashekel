@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>הר הגעש של ה׳3</title>
+<meta name="claude:search" content="משחק כיתה בחשבון לכיתה ה׳ בעברית, להקרנה על הלוח. שתיים עד ארבע קבוצות של חיות מטפסות על הר געש, בוחרות שאלה לפי רמת סיכון, וענייה נכונה מקפיצה אותן למעלה בזמן שהלבה עולה. Hebrew fifth-grade math classroom quiz game, team race, volcano climb.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&family=Secular+One&display=swap">
+<style>
+:root{--ink:#2b1430;--sky:#6fd0dd;--paper:#fff;--lava:#ff4f17;--hot:#ffc62e;--mist:#e3f6f8;--line:#b9dfe5;--ok:#1f8a3b;--t:#f2741c}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:light;background:var(--sky);color:var(--ink);font:500 17px/1.5 Rubik,Arial,sans-serif;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);overflow:hidden}
+h1,h2,.big{font-family:"Secular One",Rubik,Arial,sans-serif;font-weight:400;line-height:1.08;margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;touch-action:manipulation}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid var(--ink);outline-offset:2px}
+bdi{unicode-bidi:isolate}
+.m{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
+.f{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.12;font-size:.8em;margin:0 .14em}
+.f i{font-style:normal;padding:0 .18em}.f i+i{border-top:.09em solid}
+
+/* ההר */
+#hill{position:relative;overflow:hidden;container-type:size;background:linear-gradient(#37b3c9,#a9e6e6 34%,#ffe2ae 62%)}
+#sun{position:absolute;left:7%;top:5%;width:13cqh;height:13cqh;border-radius:50%;background:#fff3c4;box-shadow:0 0 0 3cqh #ffffff3d,0 0 0 7cqh #ffffff24}
+.cloud{position:absolute;background:#fff;border-radius:9cqh;height:5cqh;width:22cqh;opacity:.9;animation:drift 26s ease-in-out infinite alternate}
+.cloud::before{content:"";position:absolute;left:26%;bottom:25%;width:9cqh;height:9cqh;border-radius:50%;background:inherit}
+@keyframes drift{to{translate:9cqw 0}}
+#rock{position:absolute;inset:16% -2% 0;background:url(cliff.webp) center/cover;clip-path:polygon(0 9%,6% 5%,13% 6%,19% 2%,27% 4%,34% 1%,42% 3%,50% 0,58% 3%,66% 1%,74% 4%,82% 2%,88% 6%,95% 4%,100% 8%,100% 100%,0 100%)}
+#rock::after{content:"";position:absolute;inset:0;background:linear-gradient(#ffdf9a55,transparent 25%,transparent 55%,#ff5a1f66)}
+.lane{position:absolute;top:0;bottom:0}
+.lane img{position:absolute;display:block;translate:-50% 0;pointer-events:none}
+.ledge{width:min(64%,17cqh)}
+.chest{width:min(34%,7.4cqh);filter:drop-shadow(0 .4cqh 0 #2b143055)}
+.flag{width:min(46%,10cqh)}
+.hero{position:absolute;width:min(94%,15cqh);translate:-50% 0;transition:bottom .55s cubic-bezier(.3,1.5,.5,1),left .55s;z-index:3}
+.hero img{position:static;translate:none;width:100%;animation:bob 2.6s ease-in-out infinite;transform-origin:50% 95%}
+.hero.now img{animation:now 1s ease-in-out infinite}
+.hero.hop img{animation:hop .62s ease-out}
+.hero.slip img{animation:slip .6s ease-out}
+.hero b{position:absolute;top:0;right:0;background:var(--hot);border-radius:99px;font-size:13px;padding:1px 8px;white-space:nowrap}
+@keyframes bob{50%{transform:scale(1.03,.97)}}
+@keyframes now{50%{transform:translateY(-7%) scale(.97,1.04)}}
+@keyframes hop{0%{transform:scale(1.15,.75)}45%{transform:translateY(-34%) scale(.9,1.14)}80%{transform:scale(1.14,.84)}}
+@keyframes slip{25%{transform:rotate(-16deg)}50%{transform:rotate(15deg)}75%{transform:rotate(-9deg)}}
+#lava{position:absolute;inset:auto 0 0;z-index:4;transition:height 1.5s cubic-bezier(.4,0,.3,1);height:5%}
+#lava svg{position:absolute;bottom:calc(100% - 2px);left:0;width:200%;height:3.4cqh;animation:wave 7s linear infinite}
+#lava div{position:absolute;inset:0;background:linear-gradient(#ff7a1a,#ff3d12 40%,#c41a1a)}
+#lava span{position:absolute;right:12px;bottom:6px;color:#fff;font-weight:700;font-size:15px}
+@keyframes wave{to{transform:translateX(50%)}}
+#shout{position:absolute;inset:0;z-index:9;display:grid;place-items:center;pointer-events:none}
+#shout.on::before{content:"";position:absolute;inset:0;background:#ffc62e;animation:flash .7s both}
+#shout .big{opacity:0;position:relative;text-align:center;font-size:min(15cqw,17cqh);color:#fff;-webkit-text-stroke:.16em var(--ink);paint-order:stroke fill;padding:0 3%}
+#shout.on .big{animation:shout 2.1s both}
+@keyframes flash{from{opacity:.75}to{opacity:0}}
+@keyframes shout{0%{opacity:0;transform:scale(.2) rotate(-14deg)}12%{opacity:1;transform:scale(1.18) rotate(-5deg)}20%,85%{opacity:1;transform:scale(1) rotate(-5deg)}40%,62%{transform:scale(1.07) rotate(-4deg)}100%{opacity:0;transform:scale(1.1) rotate(-5deg)}}
+.bit{position:absolute;width:1.9cqh;height:3cqh;left:50%;top:45%;animation:bit 1.7s cubic-bezier(.1,.7,.5,1) both}
+@keyframes bit{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+
+/* הלוח */
+#panel{background:var(--paper);display:flex;flex-direction:column;overflow-y:auto;height:100dvh;padding:14px clamp(16px,2.6vw,44px) 20px}
+#bar{display:flex;gap:8px;align-items:center;margin-bottom:10px;font-size:15px}
+#bar span{flex:1}
+#bar button{background:var(--mist);border-radius:12px;min-height:44px;padding:0 14px}
+#main{flex:1;display:flex;flex-direction:column;gap:clamp(10px,1.8vh,20px);justify-content:safe center}
+h1{font-size:clamp(34px,4.1vw,58px)}
+h2{font-size:clamp(27px,3vw,44px)}
+p{margin:0;max-width:60ch}
+label,.lb{font-weight:700;font-size:16px}
+input[type=text],select{width:100%;min-height:46px;border:2px solid var(--line);border-radius:12px;background:#fff;padding:0 12px;font-size:17px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.names div{display:flex;align-items:center;gap:6px}.names img{width:44px;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;border-radius:99px;padding:0 15px;background:#fff;box-shadow:inset 0 0 0 2px var(--line);font-size:16px}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none}
+.go{background:var(--lava);color:#fff;font:400 clamp(23px,2.1vw,32px)/1 "Secular One",Rubik,sans-serif;min-height:64px;border-radius:18px;padding:0 28px;box-shadow:0 6px 0 #b32a06;-webkit-text-stroke:.5px #fff}
+.go:active{translate:0 5px;box-shadow:0 1px 0 #b32a06}
+.go.alt{background:var(--mist);color:var(--ink);box-shadow:0 6px 0 var(--line);-webkit-text-stroke:0}
+.turn{display:flex;align-items:center;gap:14px}.turn img{width:clamp(70px,8vw,120px)}
+.note{background:var(--hot);border-radius:14px;padding:10px 16px;font-weight:700}
+.lv{display:grid;gap:12px}
+.lv button{display:grid;grid-template-columns:auto 1fr;gap:2px 18px;align-items:center;text-align:start;padding:12px 20px;border-radius:18px;background:var(--mist);box-shadow:0 5px 0 var(--line);min-height:84px}
+.lv button:not(:disabled):hover{background:#cfeff3}
+.lv button:disabled{opacity:.45;cursor:default}
+.lv .big{font-size:clamp(40px,4vw,62px);grid-row:span 2;min-width:1.5em;text-align:center;direction:ltr}
+.lv strong{font-size:clamp(18px,1.6vw,24px);align-self:end}.lv small{font-size:15px;align-self:start}
+.lv mark{background:var(--hot);border-radius:99px;padding:1px 10px;font-weight:700;color:inherit}
+.q{font-size:clamp(25px,2.9vw,46px);font-weight:700;line-height:1.35}
+.meta{display:flex;align-items:center;gap:10px;font-weight:700}.meta img{width:54px}.meta span{flex:1}
+#clock{font:400 34px/1 "Secular One",Rubik,sans-serif;min-width:56px;text-align:center}
+#clock.low{color:#d1260a}
+#fuse{height:12px;border-radius:9px;background:var(--mist);overflow:hidden}#fuse i{display:block;height:100%;background:var(--lava);border-radius:9px}
+.ans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ans button{min-height:clamp(74px,12vh,124px);border-radius:18px;background:var(--mist);box-shadow:0 6px 0 var(--line);font-size:clamp(23px,2.5vw,40px);font-weight:700;position:relative;padding:8px 30px}
+.ans button:not(:disabled):hover{background:#cfeff3}
+.ans kbd{position:absolute;top:8px;right:12px;font:700 15px Rubik,sans-serif;opacity:.7}
+.ans button:disabled{cursor:default}
+.ans .no{background:#f6d5cf;box-shadow:none;text-decoration:line-through;opacity:.75}
+.ans .off{opacity:.25}
+.ans .yes{background:var(--ok);color:#fff;box-shadow:0 6px 0 #11591f}
+.why{background:var(--mist);border-radius:16px;padding:12px 18px;font-size:clamp(18px,1.5vw,24px);line-height:1.75}
+.steal{display:flex;flex-wrap:wrap;gap:10px}
+.steal button{display:flex;align-items:center;gap:8px;min-height:64px;padding:4px 16px;border-radius:16px;background:var(--mist);box-shadow:0 5px 0 var(--line);font-weight:700;font-size:18px}.steal img{width:42px}
+.pod{display:grid;gap:8px}.pod div{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;font-size:20px;font-weight:700;background:var(--mist);border-radius:14px;padding:4px 14px}.pod img{width:48px}.sm{font-size:clamp(23px,2.2vw,34px)}.pod .w{background:var(--hot)}
+.st{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px;align-items:center}
+.st u{height:14px;background:var(--mist);border-radius:9px;overflow:hidden}.st u i{display:block;height:100%;background:var(--ink)}
+@media(max-height:820px){.steal button{min-height:52px;font-size:16px;padding:2px 12px}.steal img{width:34px}.q{font-size:clamp(24px,2.5vw,38px)}.ans button{min-height:68px}}
+@media(max-width:760px),(orientation:portrait){
+ body{grid-template-columns:minmax(0,1fr);grid-template-rows:40dvh minmax(0,1fr)}
+ #panel{height:auto;padding-top:8px}#main{justify-content:flex-start}
+ .pod div{grid-template-columns:48px 1fr;gap:0 12px;line-height:1.35}.pod img{grid-row:span 2}.pod span{font-size:15px}
+ #bar{margin-bottom:4px}.lv button{min-height:70px;padding:8px 14px}.ans{gap:10px}.ans button{min-height:68px;padding:8px 22px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before{animation-duration:.01s!important;animation-iteration-count:1!important;transition:none!important}#shout.on .big{animation:none;opacity:1}.bit{display:none}}
+</style>
+</head>
+<body>
+<section id="hill" aria-label="ההר">
+  <div id="sun"></div><div class="cloud" style="left:44%;top:7%"></div><div class="cloud" style="left:78%;top:11%;scale:.7"></div>
+  <div id="rock"></div>
+  <div id="lanes"></div>
+  <div id="lava"><svg viewBox="0 0 800 20" preserveAspectRatio="none" style="left:auto;right:0"><path fill="#ffb02e" d="M0 20V9Q25-3 50 9T100 9T150 9T200 9T250 9T300 9T350 9T400 9T450 9T500 9T550 9T600 9T650 9T700 9T750 9T800 9V20Z"/><path fill="#ff7a1a" d="M0 20V13Q25 3 50 13T100 13T150 13T200 13T250 13T300 13T350 13T400 13T450 13T500 13T550 13T600 13T650 13T700 13T750 13T800 13V20Z"/></svg><div></div><span id="lavaTxt"></span></div>
+  <div id="shout" aria-live="polite"><div class="big"></div></div>
+</section>
+<main id="panel">
+  <div id="bar"><span id="info"></span><button id="snd"></button><button id="full">מסך מלא</button><button id="home">תפריט</button></div>
+  <div id="main"></div>
+</main>
+<audio id="cheer" src="cheer.mp3" preload="auto"></audio>
+<script src="questions.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
