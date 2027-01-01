@@ -78,7 +78,7 @@ function drawHill(anim = {}) {
   const g = view();
   g.teams.forEach((t, i) => {
     const h = $('#h' + i), a = anim[i];
-    h.className = 'hero' + (a ? ' ' + a : '') + (G && G.turn === i && !G.end ? ' now' : '');
+    h.className = 'hero' + (a ? ' ' + a : '') + (G && G.turn === i && !G.end ? ' now' : '') + (G?.end === 'lava' ? ' over' : '');
     const pose = a === 'hop' || (G?.end && t.pos >= g.H) ? 'jump' : t.soot ? 'soot' : 'idle';
     h.innerHTML = img(t.k, pose) + (t.shield ? '<b>מגן</b>' : t.half ? '<b>חצי־חצי</b>' : '');
     h.style.left = x(t.pos) + '%'; h.style.bottom = y(t.pos, g.H) - .6 + '%';
@@ -86,7 +86,7 @@ function drawHill(anim = {}) {
     chestsFor(g.H).forEach(p => { const c = $(`[data-c="${i}-${p}"]`); if (c) c.style.opacity = t.chests.includes(p) ? 1 : 0; });
   });
   $('#lava').style.height = Math.max(4, g.lava >= 0 ? y(g.lava, g.H) + 1 : 4 + (g.lava + 2) * 1.5) + '%';
-  $('#lavaTxt').textContent = G ? `הלבה תגיע לפסגה בעוד ${G.H - 1 - G.lava} סיבובים`.replace('בעוד 1 סיבובים', 'בסוף הסיבוב הזה') : '';
+  $('#lavaTxt').textContent = G && !G.end ? `הלבה תגיע לפסגה בעוד ${G.H - 1 - G.lava} סיבובים`.replace('בעוד 1 סיבובים', 'בסוף הסיבוב הזה') : '';
   $('#info').textContent = G && !G.end ? `סיבוב ${G.round}` : '';
   $('#snd').textContent = cfg.sound ? 'קול פועל' : 'קול כבוי'; $('#home').hidden = !G;
 }
@@ -183,7 +183,7 @@ function answer(o) {
     G.res = { ok: true, t: `נכון! ${esc(t.name)} ${t.pos >= G.H ? 'הגיעו לפסגה!' : `עולים ${steps(q.level)}`}`, m };
     G.phase = 'result'; render(); drawHill({ [G.turn]: 'hop' }); sfx.hop(q.level); cheer();
   } else {
-    q.bad = o; sfx.bad();
+    q.bad = o; q.off = []; sfx.bad();                  // החוטפים מקבלים את כל שאר התשובות
     let m = o === null ? 'נגמר הזמן.' : 'לא הפעם.';
     const fall = Math.min(t.pos, LV[q.level].fall);
     if (fall && t.shield) { t.shield = false; m += ' המגן הציל אתכם מנפילה!'; }
@@ -220,7 +220,7 @@ function next() {
   if (i >= G.teams.length) {
     if (G.teams.some(t => t.pos >= G.H)) return finish('top');
     G.lava++; sfx.lava(); G.round++;
-    if (G.lava >= G.H - 1) return finish('lava');
+    if (G.lava >= G.H - 1) { G.teams.forEach(t => t.soot = true); return finish('lava'); }
     G.note = 'הלבה עלתה מדרגה!' + burn(G.teams.map((_, k) => k)); i = 0;
   }
   G.turn = i; G.phase = 'choose'; render();
